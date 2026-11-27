@@ -26,7 +26,8 @@ export class AdminLayoutComponent implements OnInit {
     { label: 'Courses', path: 'courses' },
     { label: 'Messages', path: 'messages', count: this.messages.unread },
     { label: 'Audit', path: 'audit' },
-    { label: 'Taly Webhooks', path: 'taly-webhooks' }
+    { label: 'Taly Webhooks', path: 'taly-webhooks' },
+    { label: 'N+1 Test', path: 'n-plus-one' }
   ];
 
   ngOnInit(): void {

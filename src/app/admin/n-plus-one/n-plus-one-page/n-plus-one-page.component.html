@@ -1,0 +1,42 @@
+<app-page-header title="N+1 Test" />
+
+<p>
+  <label for="user-ids">User ids</label>
+  <input id="user-ids" #ids value="1,2,3,4" />
+</p>
+
+<p>
+  <button type="button" (click)="runNPlusOne(ids.value)" [disabled]="loading">Run N+1</button>
+  <button type="button" class="secondary" (click)="runOptimized(ids.value)" [disabled]="loading">Run optimized</button>
+</p>
+
+@if (error) {
+  <p class="form-error" role="alert">{{ error }}</p>
+}
+
+@if (loading) {
+  <p>Loading…</p>
+} @else if (users) {
+  <p><strong>{{ lastRun }}</strong></p>
+
+  <div class="table-scroll">
+    <table>
+      <thead>
+        <tr>
+          <th>Id</th>
+          <th>Name</th>
+          <th>Orders</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (user of users; track user.id) {
+          <tr>
+            <td>{{ user.id }}</td>
+            <td>{{ user.firstName }} {{ user.lastName }}</td>
+            <td>{{ user.orders.length }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+}
