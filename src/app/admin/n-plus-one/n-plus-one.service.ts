@@ -9,16 +9,16 @@ export class NPlusOneService {
   private http = inject(HttpClient);
 
   // 1 query for the users + 1 query per user for their orders.
-  nPlusOne(userIds: number[]): Observable<UserWithOrders[]> {
+  nPlusOne(fromId: number, toId: number): Observable<UserWithOrders[]> {
     return this.http.get<UserWithOrders[]>(`${environment.apiUrl}/api/admin/test/n-plus-one`, {
-      params: { userIds: userIds.join(',') }
+      params: { fromId, toId }
     });
   }
 
   // 2 queries: the users, then all their orders with WHERE user_id IN (...).
-  optimized(userIds: number[]): Observable<UserWithOrders[]> {
+  optimized(fromId: number, toId: number): Observable<UserWithOrders[]> {
     return this.http.get<UserWithOrders[]>(`${environment.apiUrl}/api/admin/test/optimized`, {
-      params: { userIds: userIds.join(',') }
+      params: { fromId, toId }
     });
   }
 }

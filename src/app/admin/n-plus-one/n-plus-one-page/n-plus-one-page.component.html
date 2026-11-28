@@ -1,13 +1,16 @@
 <app-page-header title="N+1 Test" />
 
 <p>
-  <label for="user-ids">User ids</label>
-  <input id="user-ids" #ids value="1,2,3,4" />
+  <label for="from-id">From id</label>
+  <input id="from-id" type="number" #fromId value="1" />
+
+  <label for="to-id">To id</label>
+  <input id="to-id" type="number" #toId value="4" />
 </p>
 
-<p>
-  <button type="button" (click)="runNPlusOne(ids.value)" [disabled]="loading">Run N+1</button>
-  <button type="button" class="secondary" (click)="runOptimized(ids.value)" [disabled]="loading">Run optimized</button>
+<p class="form-actions">
+  <button type="button" (click)="runNPlusOne(fromId.value, toId.value)" [disabled]="loading">Run N+1</button>
+  <button type="button" class="secondary" (click)="runOptimized(fromId.value, toId.value)" [disabled]="loading">Run optimized</button>
 </p>
 
 @if (error) {

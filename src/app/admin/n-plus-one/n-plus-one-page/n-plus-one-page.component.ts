@@ -4,7 +4,7 @@ import { PageHeaderComponent } from '../../../shared/page-header/page-header.com
 import { NPlusOneService } from '../n-plus-one.service';
 import { UserWithOrders } from '../user-with-orders';
 
-// Calls the N+1 and the optimized endpoint with the same user ids and shows how long each took.
+// Calls the N+1 and the optimized endpoint with the same user id range and shows how long each took.
 @Component({
   selector: 'app-n-plus-one-page',
   standalone: true,
@@ -19,12 +19,12 @@ export class NPlusOnePageComponent {
   loading = false;
   error = '';
 
-  runNPlusOne(ids: string): void {
-    this.run('N+1', this.service.nPlusOne(this.parseIds(ids)));
+  runNPlusOne(fromId: string, toId: string): void {
+    this.run('N+1', this.service.nPlusOne(Number(fromId), Number(toId)));
   }
 
-  runOptimized(ids: string): void {
-    this.run('Optimized', this.service.optimized(this.parseIds(ids)));
+  runOptimized(fromId: string, toId: string): void {
+    this.run('Optimized', this.service.optimized(Number(fromId), Number(toId)));
   }
 
   private run(label: string, request: Observable<UserWithOrders[]>): void {
@@ -43,10 +43,5 @@ export class NPlusOnePageComponent {
         this.loading = false;
       }
     });
-  }
-
-  // "1, 2,3" -> [1, 2, 3]
-  private parseIds(ids: string): number[] {
-    return ids.split(',').map(id => Number(id.trim())).filter(id => id > 0);
   }
 }
