@@ -27,7 +27,8 @@ export class AdminLayoutComponent implements OnInit {
     { label: 'Messages', path: 'messages', count: this.messages.unread },
     { label: 'Audit', path: 'audit' },
     { label: 'Taly Webhooks', path: 'taly-webhooks' },
-    { label: 'N+1 Test', path: 'n-plus-one' }
+    { label: 'N+1 Test', path: 'n-plus-one' },
+    { label: 'SQL Injection', path: 'sql-injection' }
   ];
 
   ngOnInit(): void {

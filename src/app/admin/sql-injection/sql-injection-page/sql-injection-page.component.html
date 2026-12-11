@@ -1,0 +1,58 @@
+<app-page-header title="SQL Injection Demo" />
+
+<p>
+  Searches experiences by position through a <strong>deliberately vulnerable</strong>
+  endpoint (<code>GET /api/experiences/search</code>) that builds SQL by string
+  concatenation. For learning only.
+</p>
+
+<p>
+  <label for="position">Position</label>
+  <input id="position" type="text" #position value="Software Engineer" size="40" />
+</p>
+
+<p class="form-actions">
+  <button type="button" (click)="search(position.value)" [disabled]="loading">Search</button>
+  <button type="button" class="secondary"
+          (click)="position.value = injectPayload; search(injectPayload)" [disabled]="loading">
+    Inject: {{ injectPayload }}
+  </button>
+</p>
+
+@if (error) {
+  <p class="form-error" role="alert">{{ error }}</p>
+}
+
+@if (loading) {
+  <p>Loading…</p>
+} @else if (results) {
+  <p>
+    <strong>{{ results.length }} row(s)</strong> returned for input
+    <code>{{ lastQuery }}</code>.
+    A normal search returns only matching, active rows — a successful injection
+    returns everything, inactive rows included.
+  </p>
+
+  <div class="table-scroll">
+    <table>
+      <thead>
+        <tr>
+          <th>Id</th>
+          <th>Company</th>
+          <th>Position</th>
+          <th>Active</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (row of results; track row.id) {
+          <tr>
+            <td>{{ row.id }}</td>
+            <td>{{ row.companyName }}</td>
+            <td>{{ row.position }}</td>
+            <td>{{ row.isActive }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+}
